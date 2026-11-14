@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.git
+hts-cache
+hts-log.txt
+mitaly.framer.website
+mitaly.framer.website.zip
+index.html
+scripts
+tsconfig.tsbuildinfo
+
