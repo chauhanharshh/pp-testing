@@ -3,24 +3,102 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://promopartners.in";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl),
   title: {
-    default: "PromoPartners Marketing",
-    template: "%s | PromoPartners Marketing",
+    default: "PromoPartners — Creative Branding, Web Design & Digital Growth Agency",
+    template: "%s | PromoPartners",
   },
-  description: "PromoPartners Marketing — A creative digital agency delivering branding, UI/UX design, web development and design support.",
-  keywords: ["marketing", "branding", "UI/UX design", "web development", "digital agency"],
-  authors: [{ name: "PromoPartners Marketing" }],
+  description:
+    "PromoPartners is a premier creative digital agency delivering bespoke web design, brand identity systems, high-performance development, and data-driven marketing.",
+  keywords: [
+    "creative agency",
+    "branding agency",
+    "web design",
+    "UI UX design",
+    "digital marketing",
+    "web development",
+    "growth marketing",
+    "PromoPartners",
+  ],
+  authors: [{ name: "PromoPartners", url: baseUrl }],
+  creator: "PromoPartners",
+  publisher: "PromoPartners",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
-    title: "PromoPartners Marketing",
-    description: "A creative digital agency delivering results through design.",
     type: "website",
+    locale: "en_US",
+    url: baseUrl,
+    siteName: "PromoPartners",
+    title: "PromoPartners — Creative Branding, Web Design & Digital Growth Agency",
+    description:
+      "We craft high-impact brands, bespoke websites, and growth-driven digital marketing campaigns for forward-thinking businesses.",
+    images: [
+      {
+        url: "/images/promo-agency-showcase.jpg",
+        width: 1200,
+        height: 900,
+        alt: "PromoPartners Creative Agency Showcase",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "PromoPartners — Creative Branding & Web Design Agency",
+    description:
+      "Bespoke web design, strategic branding, and scalable digital growth campaigns.",
+    images: ["/images/promo-agency-showcase.jpg"],
+    creator: "@promopartners",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "PromoPartners",
+  url: baseUrl,
+  logo: `${baseUrl}/images/promo-agency-showcase.jpg`,
+  image: `${baseUrl}/images/promo-agency-showcase.jpg`,
+  description:
+    "High-impact creative digital marketing, brand identity, and web design agency.",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "IN",
+  },
+  priceRange: "$$",
+  sameAs: [
+    "https://twitter.com/promopartners",
+    "https://linkedin.com/company/promopartners",
+    "https://instagram.com/promopartners",
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+      </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}

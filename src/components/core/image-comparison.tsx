@@ -56,7 +56,7 @@ export function ImageComparisonImage({ src, alt, position }: any) {
     return (
       <img 
         src={src} 
-        alt={alt} 
+        alt={alt || "Promo Partners Project Visual Comparison - After"} 
         style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', position: 'absolute', top: 0, left: 0 }} 
         draggable={false}
       />
@@ -76,7 +76,7 @@ export function ImageComparisonImage({ src, alt, position }: any) {
     }}>
       <img 
         src={src} 
-        alt={alt} 
+        alt={alt || "Promo Partners Project Visual Comparison - Before"} 
         style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} 
         draggable={false}
       />

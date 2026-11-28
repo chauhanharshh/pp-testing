@@ -133,7 +133,7 @@ export default function ServicesSection() {
                   <div className="service-image-inner">
                     <Image 
                       src={service.image} 
-                      alt={service.title}
+                      alt={`Promo Partners ${service.title} - ${service.desc}`}
                       width={300}
                       height={300}
                       sizes="300px"

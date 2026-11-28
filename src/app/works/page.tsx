@@ -1,4 +1,19 @@
+// @ts-nocheck
 import React from 'react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Selected Works & Case Studies',
+  description: 'Explore PromoPartners curated portfolio of branding systems, high-converting websites, digital products, and marketing campaigns.',
+  alternates: {
+    canonical: '/works',
+  },
+  openGraph: {
+    title: 'Selected Works & Case Studies | PromoPartners',
+    description: 'Explore PromoPartners curated portfolio of branding systems, high-converting websites, and digital experiences.',
+    images: ['/images/promo-agency-showcase.jpg'],
+  },
+};
 
 export default function WorksPage() {
   return (

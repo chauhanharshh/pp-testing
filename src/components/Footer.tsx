@@ -55,6 +55,23 @@ export default function Footer() {
           <span className="footer-divider">·</span>
           <span className="footer-address">123 Creative Ave, Los Angeles, CA 90017</span>
         </div>
+
+        {/* Navigation Links (Internal Linking for Crawlers & Users) */}
+        <nav aria-label="Footer Navigation" className="footer-nav">
+          <Link href="/" className="footer-nav-link">Home</Link>
+          <span className="footer-nav-dot">·</span>
+          <Link href="/about" className="footer-nav-link">About</Link>
+          <span className="footer-nav-dot">·</span>
+          <Link href="/services" className="footer-nav-link">Services</Link>
+          <span className="footer-nav-dot">·</span>
+          <Link href="/works" className="footer-nav-link">Works</Link>
+          <span className="footer-nav-dot">·</span>
+          <Link href="/pricing" className="footer-nav-link">Pricing</Link>
+          <span className="footer-nav-dot">·</span>
+          <Link href="/blog" className="footer-nav-link">Blog</Link>
+          <span className="footer-nav-dot">·</span>
+          <Link href="/contact" className="footer-nav-link">Contact</Link>
+        </nav>
       </div>
 
       {/* Giant Brand Name */}

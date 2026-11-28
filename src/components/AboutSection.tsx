@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import AsciiArtInteractive from './AsciiArtInteractive';
 
 const clients = [
   { name: "Velora Studio", image: "/framer/images/e851XiBgqX0v5iMKSUeNun5rkE8817.png" },
@@ -10,28 +11,6 @@ const clients = [
   { name: "Juniper House", image: "/framer/images/aG62tfTGP74a32gjBhjNVPtOI8817.png" },
   { name: "Kairo Works", image: "/framer/images/4i660nh96acd8cfUWnq8leCV0Y7657.png" },
   { name: "Solace Supply", image: "/framer/images/Pi59aIUfHFmKyqKpQmlwWVWf2U8817.png" }
-];
-
-const asciiArt = [
-  "· · · : : r r # # # # # # # # # # # # # # r r : : · · · · · · · · · · · · ·",
-  ": · : : r r # # # # # # # # # # # # # # r r : : · · · · · · · · · · · · · ·",
-  "r r # # # # # # # # # # # # # # r r : : : : · · · · · · · · · · · · · : : ·",
-  "# # # # # # # # # # # # # # # # r r r r : : : : : : : : : : : : : : : : r :",
-  "# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #",
-  "r r r r : : : : : : r r r r # # # # # # # # # # # # # # # # # # # # # # # #",
-  "r r r r : : : : : : r r r r # # # # # # # # # # # # # # # # # # # # # # # #",
-  ": : : : · · · · · · : : r r # # # # # # # # # # # # # # # # # # # # # # # #",
-  ": · : · · · · · · · : : r r # # # # # # # # # # # # # # # # # # # # # # # #",
-  "· · · · · · · · · · : : r r # # # # # # # # # # # # # # # # # # # # # # # #",
-  "· · · · · · · · · · : : r r # # # # # # # # r r r r : : : : : : : : : : : :",
-  "· · · · · · · · · · : : r r # # # # # # # # r r r r : : : : : : : : : : : :",
-  "· · · · · · · · · · : : r r # # # # # # # # r r r r : : : : : : : : : : : :",
-  "· · · · · · : : r r # # # # # # # # # # # # r r r r : : : : : : : : : : : :",
-  ": : : : : : r r # # # # # # # # # # # # # # r r r r : : : : : : : : : : : :",
-  "r r r r r r # # # # # # # # # # # # # # # # r r r r # # # # # # # # # # # #",
-  "r r r r r r # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #",
-  "# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #",
-  "# # # # # # # # # # # # # # r r r r : : : : : : : : : : : : : : : : : : : :",
 ];
 
 export default function AboutSection() {
@@ -57,15 +36,9 @@ export default function AboutSection() {
       {/* Main Grid Container */}
       <div className="about-grid">
         
-        {/* Column 1: ASCII Art Pattern */}
+        {/* Column 1: Interactive ASCII Art Pattern (Magnetic expansion & cursor reaction) */}
         <div className="about-dots">
-          <div className="about-ascii-box">
-            {asciiArt.map((line, idx) => (
-              <div key={idx} className="about-ascii-line">
-                {line}
-              </div>
-            ))}
-          </div>
+          <AsciiArtInteractive />
         </div>
 
         {/* Column 2: Content (About text + Clients) */}
@@ -79,44 +52,47 @@ export default function AboutSection() {
             </p>
           </div>
 
-          <div className="about-clients-block">
-            <h3 className="about-subheading">
-              Our Clients
-            </h3>
-            <div className="about-clients-container">
-              <ul className="about-clients-list">
-                {clients.map(client => (
-                  <li 
-                    key={client.name}
-                    onMouseEnter={() => setActiveClientName(client.name)}
-                    onClick={() => setActiveClientName(client.name)}
-                    className={`about-client-item ${activeClientName === client.name ? 'is-active' : ''}`}
-                  >
-                    {client.name}
-                  </li>
-                ))}
-              </ul>
+          {/* Our Clients block (Hidden) */}
+          {false && (
+            <div className="about-clients-block">
+              <h3 className="about-subheading">
+                Our Clients
+              </h3>
+              <div className="about-clients-container">
+                <ul className="about-clients-list">
+                  {clients.map(client => (
+                    <li 
+                      key={client.name}
+                      onMouseEnter={() => setActiveClientName(client.name)}
+                      onClick={() => setActiveClientName(client.name)}
+                      className={`about-client-item ${activeClientName === client.name ? 'is-active' : ''}`}
+                    >
+                      {client.name}
+                    </li>
+                  ))}
+                </ul>
 
-              {/* Mobile Thumbnail Image (Visible on mobile next to client list) */}
-              <div className="about-client-mobile-thumb">
-                <Image 
-                  src={currentClient.image} 
-                  alt={currentClient.name}
-                  fill
-                  sizes="120px"
-                  style={{ objectFit: 'cover' }}
-                />
+                {/* Mobile Thumbnail Image (Visible on mobile next to client list) */}
+                <div className="about-client-mobile-thumb">
+                  <Image 
+                    src={currentClient.image} 
+                    alt={`Promo Partners Client Case Study - ${currentClient.name}`}
+                    fill
+                    sizes="120px"
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Column 3: Desktop Images */}
         <div className="about-images">
           <div className="about-img-box">
             <Image 
-              src={currentClient.image} 
-              alt={currentClient.name}
+              src="/images/promo-branding.jpg" 
+              alt="Promo Partners Portfolio - Brand Design Showcase"
               fill
               sizes="280px"
               style={{ objectFit: 'cover' }}
@@ -126,7 +102,7 @@ export default function AboutSection() {
           <div className="about-img-box about-img-box-secondary">
             <Image 
               src="/framer/images/e851XiBgqX0v5iMKSUeNun5rkE8817.png" 
-              alt="Promo Partners Visual"
+              alt="Promo Partners Studio Editorial Identity & Visual System"
               fill
               sizes="220px"
               style={{ objectFit: 'cover' }}

@@ -3154,3 +3154,46 @@ button {
     font-size: 13px !important;
   }
 }
+
+/* ===== ACCESSIBILITY & SEO UTILITY ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ===== FOOTER INTERNAL NAVIGATION ===== */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-nav-link:hover {
+  color: var(--text-black);
+}
+
+.footer-nav-dot {
+  opacity: 0.35;
+  color: var(--text-muted);
+  user-select: none;
+}

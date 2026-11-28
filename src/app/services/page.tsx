@@ -8,6 +8,9 @@ import WhyChooseUsSection from '@/components/WhyChooseUsSection';
 export const metadata: Metadata = {
   title: 'Services',
   description: 'PromoPartners Marketing offers branding, UI/UX design, web development, and design support services.',
+  alternates: {
+    canonical: '/services',
+  },
 };
 
 const services = [

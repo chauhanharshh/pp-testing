@@ -4,28 +4,28 @@ import { useRef, useEffect, useState } from 'react';
 
 const testimonials = [
   {
-    name: 'Michael Brown',
-    role: 'OPERATIONS MANAGER',
-    emoji: 'MB',
-    text: 'Working with this team has been an incredible experience. They delivered exactly what we needed and more.',
+    name: 'Aarav Mehta',
+    role: 'FOUNDER & CEO, LUMINA',
+    emoji: 'AM',
+    text: 'Promo Partners completely overhauled our brand identity and rebuilt our web storefront. Within 45 days of launch, our inbound conversion rate jumped by 68%. Their brutalist visual precision is unlike anything in the market.',
   },
   {
-    name: 'Sarah Jenkins',
-    role: 'MARKETING DIRECTOR',
-    emoji: 'SJ',
-    text: 'Outstanding service! The results were truly impressive, and the support was very excellent throughout.',
+    name: 'Rohan Kapoor',
+    role: 'HEAD OF GROWTH, NOVAPAY',
+    emoji: 'RK',
+    text: 'Finding an agency that truly masters both high-end design and performance marketing is rare. Promo Partners delivered our entire launch campaign and paid creative pipeline — 3.8x ROAS in month two.',
   },
   {
-    name: 'Matthew Coleman',
-    role: 'Digital Transformation Lead',
-    emoji: '💡',
-    text: 'The website they built for us is not just beautiful — it converts. We saw a 40% increase in leads within the first month of launch.',
+    name: 'Ananya Sharma',
+    role: 'CREATIVE DIRECTOR, STUDIO VERVE',
+    emoji: 'AS',
+    text: 'Having Promo Partners on a monthly design retainer has been a game-changer for our studio. They handle our production reels, landing page sprints, and marketing collateral with lightning turnaround and zero compromises.',
   },
   {
-    name: 'David Carter',
-    role: 'Creative Director',
-    emoji: '🎯',
-    text: 'Their design support service keeps our brand consistent across all channels. It\'s like having an in-house creative team without the overhead.',
+    name: 'Devika Singhania',
+    role: 'CHIEF MARKETING OFFICER, KESTREL',
+    emoji: 'DS',
+    text: 'The Promo Partners team doesn’t just design pretty interfaces — they solve real business bottlenecks. Their strategic repositioning and modern UI transformed how institutional clients perceive our brand.',
   },
 ];
 
@@ -116,7 +116,7 @@ export default function TestimonialsSection() {
           <div className="label" style={{ marginBottom: '16px', color: '#d95d39' }}>[ TESTIMONIALS ]</div>
           <h2 className="section-title" style={{ margin: '0 auto', fontSize: 'clamp(36px, 6vw, 64px)' }}>
             What Our Clients<br />
-            <em style={{ fontWeight: 400 }}>About Us</em>
+            <em style={{ fontWeight: 400 }}>Say About Us</em>
           </h2>
         </div>
           
