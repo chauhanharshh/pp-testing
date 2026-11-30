@@ -5,6 +5,10 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Selected Works & Case Studies',
   description: 'Explore PromoPartners curated portfolio of branding systems, high-converting websites, digital products, and marketing campaigns.',
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: '/works',
   },

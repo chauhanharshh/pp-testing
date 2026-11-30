@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
+import Image from 'next/image';
 import FadeIn from '@/components/FadeIn';
 import WhyChooseUsSection from '@/components/WhyChooseUsSection';
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'PromoPartners Marketing offers branding, UI/UX design, web development, and design support services.',
+  description: 'PromoPartners Marketing offers branding, UI/UX design, web development, growth marketing, and ongoing design support services.',
   alternates: {
     canonical: '/services',
   },
@@ -17,210 +18,317 @@ const services = [
   {
     number: '01',
     icon: '◈',
-    title: 'Branding',
-    subtitle: 'Build a brand that people remember.',
-    tags: ['Logo Design', 'Visual Identity', 'Brand Guidelines', 'Graphic Design', 'Typography'],
-    desc: 'Our branding services are designed to shape a strong and memorable identity for your business. We craft logos, visual systems, and brand guidelines that resonate with your audience and stand the test of time. Every element — from color palette to typography — is chosen with intention.',
+    title: 'Branding & Identity',
+    contactService: 'Branding & Identity',
+    subtitle: 'Build an iconic brand that people remember.',
+    tags: ['Logo Design', 'Visual Identity', 'Brand Guidelines', 'Typography System', 'Packaging Design'],
+    desc: 'Our branding services shape strong, memorable identities for ambitious businesses. We craft custom logos, visual systems, and comprehensive brand guidelines that resonate with your target audience and stand the test of time. Every design choice — from palette to typography — is intentional.',
     features: [
-      'Logo & wordmark design',
-      'Full brand identity system',
-      'Color palette & typography',
-      'Brand guidelines document',
-      'Business card & stationery',
-      'Social media kit',
+      'Bespoke logo & wordmark systems',
+      'Complete visual identity architecture',
+      'Curated typography & color hierarchy',
+      'Comprehensive brand guidelines document',
+      'Stationery & marketing collateral kit',
+      'Social media launch toolkit',
     ],
-    color: '#e8e0d5',
+    image: '/images/promo-branding.jpg',
   },
   {
     number: '02',
     icon: '◎',
-    title: 'UI/UX Design',
-    subtitle: 'Interfaces that users love to use.',
-    tags: ['Web & App Design', 'UX Research', 'Prototyping', 'Wireframing', 'User Testing'],
-    desc: 'Our UI/UX design services focus on creating intuitive and engaging digital experiences. We craft interfaces, interactions, and flows that delight users and drive results. From research to high-fidelity prototypes, we ensure every screen tells a clear story.',
+    title: 'UI/UX & Web Design',
+    contactService: 'UI/UX Design',
+    subtitle: 'Interfaces engineered for emotion and conversion.',
+    tags: ['Web Design', 'Mobile Apps', 'UX Research', 'Interactive Prototypes', 'Design Systems'],
+    desc: 'We design intuitive, visually striking digital interfaces that delight users and drive real business outcomes. From in-depth user research and wireframing to high-fidelity Figma prototypes, we ensure every screen tells a compelling story and converts visitors into loyal customers.',
     features: [
-      'User research & personas',
-      'Wireframing & user flows',
-      'High-fidelity UI design',
-      'Interactive prototypes',
-      'Usability testing',
-      'Design handoff to developers',
+      'Customer journey mapping & wireframes',
+      'High-fidelity responsive UI design',
+      'Interactive Figma prototypes',
+      'Scalable design component systems',
+      'Usability testing & CRO optimization',
+      'Developer-ready asset handoff',
     ],
-    color: '#d5e0e8',
+    image: '/images/promo-web-design.jpg',
   },
   {
     number: '03',
     icon: '⬡',
     title: 'Web Development',
-    subtitle: 'Fast, beautiful, conversion-focused websites.',
-    tags: ['Next.js', 'React', 'CMS Integration', 'E-Commerce', 'Performance'],
-    desc: 'Our website development services are designed to build responsive and engaging sites for your business. We create layouts, visuals, and functionality that drive results. Built with modern technologies, our sites are fast, accessible, and optimized for search engines.',
+    contactService: 'Web Development',
+    subtitle: 'High-performance Next.js architectures built to scale.',
+    tags: ['Next.js', 'React', 'TypeScript', 'Animation', 'SEO Ready', 'Fast CDN'],
+    desc: 'We develop ultra-fast, modern web applications built for speed, responsiveness, and top search engine rankings. Utilizing the latest Next.js 14 stack, our code is semantic, accessible, mobile-first, and engineered for high traffic and rapid growth.',
     features: [
-      'Custom website design & build',
-      'CMS setup (WordPress, Sanity)',
-      'E-commerce development',
-      'SEO optimization',
-      'Performance optimization',
-      'Ongoing maintenance',
+      'Custom Next.js & React architecture',
+      'Mobile-responsive fluid layouts',
+      'Sub-second page loading speeds',
+      'Technical SEO & Schema.org integration',
+      'Micro-animations & interactive physics',
+      'Secure hosting & CDN deployment',
     ],
-    color: '#e8d5e0',
+    image: '/images/promo-development.jpg',
   },
   {
     number: '04',
-    icon: '◇',
-    title: 'Design Support',
-    subtitle: 'Consistent, on-brand creative — always.',
-    tags: ['Motion Video', 'Interactive', 'Social Media', 'Print Design', 'Retainer'],
-    desc: 'Our design support services help maintain consistency and quality across all your projects. We assist with visuals, layouts, and brand elements to ensure cohesive results across every channel. Perfect for growing teams that need ongoing creative capacity.',
+    icon: '✦',
+    title: 'Growth Marketing',
+    contactService: 'Marketing & Growth',
+    subtitle: 'Data-driven campaigns that capture market share.',
+    tags: ['Meta Ads', 'Social Media', 'Performance Marketing', 'Reels Production', 'SEO'],
+    desc: 'We engineer growth campaigns that connect with your audience and turn impressions into revenue. From high-converting ad creatives and organic social media handling to end-to-end performance marketing, we help brands scale predictably.',
     features: [
-      'Monthly design retainer',
-      'Social media graphics',
-      'Motion & animation',
-      'Presentation design',
-      'Print & marketing collateral',
-      'Ad creatives & banners',
+      'Full social media management (IG & FB)',
+      'High-converting static & reel ad creatives',
+      'Audience targeting & Meta ads setup',
+      'Content calendar & hashtag optimization',
+      'Monthly analytics & performance reporting',
+      'Ongoing CRO & campaign iteration',
     ],
-    color: '#d5e8e0',
+    image: '/images/promo-marketing.jpg',
   },
-];
-
-const process = [
-  { step: '01', title: 'Discovery', desc: 'We start by deeply understanding your business, goals, audience, and competitors through research and stakeholder interviews.' },
-  { step: '02', title: 'Strategy', desc: 'We define the creative direction, scope, and timeline. A clear roadmap ensures we stay aligned throughout the project.' },
-  { step: '03', title: 'Design', desc: 'Our designers bring concepts to life with wireframes, mockups, and prototypes — iterating with your feedback at every stage.' },
-  { step: '04', title: 'Deliver', desc: 'We hand over polished final files, guide your team through the transition, and offer continued support after launch.' },
+  {
+    number: '05',
+    icon: '◇',
+    title: 'Design Support Retainers',
+    contactService: 'Design Support Retainer',
+    subtitle: 'Consistent, senior creative support — on demand.',
+    tags: ['Creative Retainer', 'Motion Video', 'Ad Creatives', 'Pitch Decks', 'Dedicated Support'],
+    desc: 'Our design support retainers provide ongoing, high-velocity creative capacity for scaling companies. Whether you need daily marketing assets, pitch deck polish, or motion graphics, our senior designers act as your dedicated in-house creative department.',
+    features: [
+      'Priority monthly creative retainers',
+      'Fast turnaround on marketing collateral',
+      'Motion graphics & animated assets',
+      'Investor pitch decks & presentations',
+      'Direct WhatsApp & Slack communication',
+      'Flexible month-to-month bandwidth',
+    ],
+    image: '/images/promo-support.jpg',
+  },
 ];
 
 export default function ServicesPage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main style={{ background: 'var(--bg-primary, #f2f2f0)', minHeight: '100vh', paddingTop: '110px' }}>
         {/* Page Hero */}
-        <section className="page-hero">
-          <div className="container">
-            <div className="page-hero-label label">Our Services</div>
-            <h1 className="page-hero-title">
-              Creative services<br />
-              <em>that drive results</em>
+        <section style={{ padding: '40px 0 60px' }}>
+          <div className="container" style={{ maxWidth: '1240px' }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '12px',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: 'var(--text-muted)',
+                marginBottom: '16px',
+              }}
+            >
+              01 / OUR SERVICES
+            </div>
+
+            <h1
+              style={{
+                fontSize: 'clamp(40px, 6.5vw, 84px)',
+                lineHeight: 1.05,
+                fontWeight: 700,
+                color: 'var(--text-black)',
+                letterSpacing: '-0.03em',
+                maxWidth: '920px',
+                marginBottom: '20px',
+              }}
+            >
+              Creative services <br />
+              <em style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400, color: 'var(--text-muted)' }}>
+                that drive measurable growth.
+              </em>
             </h1>
-            <p className="page-hero-desc">
-              From strategy to execution — we provide end-to-end creative services that transform your brand and grow your business.
+
+            <p
+              style={{
+                fontSize: '18px',
+                lineHeight: 1.65,
+                color: 'var(--text-muted)',
+                maxWidth: '620px',
+                marginBottom: '32px',
+              }}
+            >
+              From brand identity systems to custom Next.js development and data-driven marketing — we deliver full-funnel creative solutions tailored to ambitious businesses.
             </p>
-            <div style={{ marginTop: '36px', display: 'flex', gap: '12px' }}>
+
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <Link href="/contact" className="btn btn-dark">Start a Project →</Link>
-              <Link href="/pricing" className="btn btn-outline">View Pricing</Link>
+              <Link href="/pricing" className="btn btn-outline">View Growth Plans</Link>
             </div>
           </div>
         </section>
 
-        {/* Services Detail */}
-        <section className="section" style={{ background: 'var(--bg-white)' }}>
-          <div className="container">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '80px' }}>
+        {/* Services Detail List */}
+        <section style={{ padding: '40px 0 90px', borderTop: '1px solid var(--border-light, rgba(0,0,0,0.08))' }}>
+          <div className="container" style={{ maxWidth: '1240px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '90px' }}>
               {services.map((service, i) => (
                 <FadeIn key={service.number} delay={0.1}>
-                <div
-                  className="service-detail-row"
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: i % 2 === 0 ? '1fr 1fr' : '1fr 1fr',
-                    gap: '80px',
-                    alignItems: 'center',
-                    paddingBottom: '80px',
-                    borderBottom: i < services.length - 1 ? '1px solid var(--border-light)' : 'none',
-                  }}
-                >
-                  {/* Text */}
-                  <div style={{ order: i % 2 === 0 ? 0 : 1 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-                      <span className="label">{service.number}</span>
-                      <span style={{ width: '32px', height: '1px', background: 'var(--border-medium)' }} />
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
-                        {service.title}
-                      </span>
-                    </div>
-
-                    <h2 style={{
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: 'clamp(32px, 4vw, 52px)',
-                      fontStyle: 'italic',
-                      color: 'var(--text-black)',
-                      letterSpacing: '-0.02em',
-                      lineHeight: '1.1',
-                      marginBottom: '20px',
-                    }}>
-                      {service.subtitle}
-                    </h2>
-
-                    <p style={{ fontSize: '16px', lineHeight: '1.75', color: 'var(--text-muted)', marginBottom: '32px' }}>
-                      {service.desc}
-                    </p>
-
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
-                      {service.tags.map((tag) => (
-                        <span key={tag} className="service-tag">{tag}</span>
-                      ))}
-                    </div>
-
-                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      {service.features.map((f) => (
-                        <li key={f} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '14px', color: 'var(--text-primary)' }}>
-                          <span style={{
-                            width: '18px', height: '18px', borderRadius: '50%',
-                            background: 'var(--bg-primary)', display: 'flex',
-                            alignItems: 'center', justifyContent: 'center',
-                            fontSize: '10px', flexShrink: 0, fontWeight: 600,
-                          }}>✓</span>
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <Link href="/contact" className="btn btn-dark" style={{ marginTop: '32px' }}>
-                      Get a Quote →
-                    </Link>
-                  </div>
-
-                  {/* Visual card */}
-                  <div style={{ order: i % 2 === 0 ? 1 : 0 }}>
-                    <div style={{
-                      background: service.color,
-                      borderRadius: '24px',
-                      aspectRatio: '4/3',
-                      display: 'flex',
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: i % 2 === 0 ? '1.15fr 0.85fr' : '0.85fr 1.15fr',
+                      gap: '64px',
                       alignItems: 'center',
-                      justifyContent: 'center',
-                      position: 'relative',
-                      overflow: 'hidden',
-                    }}>
-                      <span style={{
-                        fontFamily: 'var(--font-serif)',
-                        fontSize: 'clamp(48px, 8vw, 96px)',
-                        fontStyle: 'italic',
-                        color: 'rgba(0,0,0,0.12)',
-                        letterSpacing: '-0.03em',
-                        lineHeight: '1',
-                        textAlign: 'center',
-                        padding: '20px',
-                      }}>
-                        {service.title}
-                      </span>
-                      <div style={{
-                        position: 'absolute',
-                        bottom: '24px',
-                        left: '24px',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '10px',
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
-                        color: 'rgba(0,0,0,0.3)',
-                      }}>
-                        PromoPartners — {service.number}
+                    }}
+                    className="service-detail-row"
+                  >
+                    {/* Text Details Side */}
+                    <div style={{ order: i % 2 === 0 ? 0 : 1 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                        <span className="label" style={{ padding: '4px 10px', borderRadius: '4px' }}>
+                          {service.number}
+                        </span>
+                        <span style={{ width: '28px', height: '1px', background: 'var(--border-medium, rgba(0,0,0,0.15))' }} />
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                          {service.title}
+                        </span>
+                      </div>
+
+                      <h2
+                        style={{
+                          fontFamily: 'var(--font-serif)',
+                          fontSize: 'clamp(30px, 3.8vw, 48px)',
+                          fontStyle: 'italic',
+                          color: 'var(--text-black)',
+                          letterSpacing: '-0.02em',
+                          lineHeight: '1.12',
+                          marginBottom: '18px',
+                        }}
+                      >
+                        {service.subtitle}
+                      </h2>
+
+                      <p style={{ fontSize: '16px', lineHeight: '1.7', color: 'var(--text-muted)', marginBottom: '24px' }}>
+                        {service.desc}
+                      </p>
+
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
+                        {service.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '11px',
+                              letterSpacing: '0.04em',
+                              padding: '6px 12px',
+                              borderRadius: '999px',
+                              background: 'var(--bg-white, #ffffff)',
+                              border: '1px solid var(--border-light, rgba(0,0,0,0.08))',
+                              color: 'var(--text-black)',
+                            }}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '32px', padding: 0 }}>
+                        {service.features.map((f) => (
+                          <li key={f} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '14px', color: 'var(--text-black)' }}>
+                            <span
+                              style={{
+                                width: '20px',
+                                height: '20px',
+                                borderRadius: '50%',
+                                background: 'var(--text-black)',
+                                color: '#ffffff',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                fontSize: '11px',
+                                flexShrink: 0,
+                                fontWeight: 700,
+                              }}
+                            >
+                              ✓
+                            </span>
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Link
+                        href={`/contact?service=${encodeURIComponent(service.contactService || service.title)}`}
+                        className="btn btn-dark"
+                      >
+                        Get Started with {service.title} →
+                      </Link>
+                    </div>
+
+                    {/* Accurate Generated Image Card Side */}
+                    <div style={{ order: i % 2 === 0 ? 1 : 0 }}>
+                      <div
+                        style={{
+                          position: 'relative',
+                          borderRadius: '24px',
+                          aspectRatio: '4/3',
+                          overflow: 'hidden',
+                          border: '1px solid var(--border-light, rgba(0,0,0,0.08))',
+                          boxShadow: '0 8px 30px rgba(0,0,0,0.05)',
+                        }}
+                      >
+                        <Image
+                          src={service.image}
+                          alt={`PromoPartners ${service.title} Service Showcase`}
+                          fill
+                          style={{ objectFit: 'cover' }}
+                          quality={90}
+                        />
+                        <div
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 60%)',
+                            pointerEvents: 'none',
+                          }}
+                        />
+                        <div
+                          style={{
+                            position: 'absolute',
+                            bottom: '20px',
+                            left: '20px',
+                            right: '20px',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            color: '#ffffff',
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '11px',
+                              letterSpacing: '0.1em',
+                              textTransform: 'uppercase',
+                              background: 'rgba(0,0,0,0.5)',
+                              backdropFilter: 'blur(8px)',
+                              padding: '5px 14px',
+                              borderRadius: '999px',
+                              border: '1px solid rgba(255,255,255,0.15)',
+                            }}
+                          >
+                            {service.number} / {service.title}
+                          </span>
+                          <span
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '11px',
+                              opacity: 0.85,
+                            }}
+                          >
+                            PromoPartners ®
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
                 </FadeIn>
               ))}
             </div>
@@ -230,79 +338,17 @@ export default function ServicesPage() {
         {/* Why Choose Us Scroll Section */}
         <WhyChooseUsSection />
 
-        {/* Our Process */}
-        <section className="section" style={{ background: 'var(--bg-primary)' }}>
-          <div className="container">
-            <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-              <div className="label" style={{ marginBottom: '16px' }}>How We Work</div>
-              <h2 className="section-title" style={{ margin: '0 auto' }}>
-                Our proven<br />
-                <em>4-step process</em>
-              </h2>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px' }}>
-              {process.map((p, i) => (
-                <FadeIn key={p.step} delay={i * 0.15}>
-                <div style={{
-                  background: 'var(--bg-white)',
-                  borderRadius: '16px',
-                  padding: '36px 28px',
-                  border: '1px solid var(--border-light)',
-                  position: 'relative',
-                  height: '100%',
-                }}>
-                  <div style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '11px',
-                    letterSpacing: '0.1em',
-                    color: 'var(--text-muted)',
-                    marginBottom: '20px',
-                  }}>
-                    {p.step}
-                  </div>
-                  <h3 style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: '26px',
-                    fontStyle: 'italic',
-                    color: 'var(--text-black)',
-                    marginBottom: '12px',
-                  }}>
-                    {p.title}
-                  </h3>
-                  <p style={{ fontSize: '14px', lineHeight: '1.65', color: 'var(--text-muted)' }}>
-                    {p.desc}
-                  </p>
-                  {i < process.length - 1 && (
-                    <div style={{
-                      position: 'absolute',
-                      top: '50%',
-                      right: '-13px',
-                      transform: 'translateY(-50%)',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '18px',
-                      color: 'var(--border-medium)',
-                      zIndex: 1,
-                    }}>→</div>
-                  )}
-                </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* CTA Band */}
         <section className="cta-band">
-          <div className="container">
+          <div className="container" style={{ maxWidth: '900px' }}>
             <h2 className="cta-band-title">
               Ready to get started<br />
               <em>on your project?</em>
             </h2>
-            <div className="cta-band-actions">
+            <div className="cta-band-actions" style={{ marginTop: '28px' }}>
               <Link href="/contact" className="btn btn-white">Book a Free Call →</Link>
-              <Link href="/pricing" className="btn btn-outline" style={{ color: 'rgba(255,255,255,0.6)', borderColor: 'rgba(255,255,255,0.2)' }}>
-                See Pricing
+              <Link href="/pricing" className="btn btn-outline" style={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.2)' }}>
+                See Pricing Plans
               </Link>
             </div>
           </div>

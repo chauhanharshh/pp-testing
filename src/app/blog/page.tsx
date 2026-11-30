@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
@@ -14,12 +15,13 @@ export const metadata: Metadata = {
 const featured = {
   category: 'Branding',
   title: 'Building a Strong Brand Online: The Complete 2025 Guide',
-  excerpt: 'Learn how to craft a compelling digital presence that resonates with your audience and drives lasting brand loyalty. From visual identity to tone of voice — everything you need to build a brand that lasts.',
+  excerpt: 'Learn how to craft a compelling digital presence that resonates with your audience and drives lasting brand loyalty. From visual identity to tone of voice.',
   author: 'Michael Johnson',
   role: 'Founder & Creative Director',
   date: 'June 12, 2025',
   readTime: '8 min read',
   color: '#e8e0d5',
+  image: '/images/promo-agency-showcase.jpg',
 };
 
 const posts = [
@@ -31,6 +33,7 @@ const posts = [
     readTime: '5 min read',
     color: '#d5e0e8',
     author: 'Ryan Thompson',
+    image: '/images/promo-support.jpg',
   },
   {
     category: 'Leadership',
@@ -40,6 +43,7 @@ const posts = [
     readTime: '6 min read',
     color: '#e8d5e0',
     author: 'James Carter',
+    image: '/images/nav_about.jpg',
   },
   {
     category: 'UI/UX Design',
@@ -49,6 +53,7 @@ const posts = [
     readTime: '4 min read',
     color: '#d5e8e0',
     author: 'David Wilson',
+    image: '/images/promo-web-design.jpg',
   },
   {
     category: 'Marketing',
@@ -58,6 +63,7 @@ const posts = [
     readTime: '7 min read',
     color: '#e8e8d5',
     author: 'Andrew Parker',
+    image: '/images/promo-marketing.jpg',
   },
   {
     category: 'Web Development',
@@ -67,6 +73,7 @@ const posts = [
     readTime: '9 min read',
     color: '#ddd5e8',
     author: 'Ryan Thompson',
+    image: '/images/promo-development.jpg',
   },
   {
     category: 'Branding',
@@ -76,6 +83,7 @@ const posts = [
     readTime: '5 min read',
     color: '#e8d5d5',
     author: 'David Wilson',
+    image: '/images/promo-branding.jpg',
   },
 ];
 
@@ -85,9 +93,9 @@ export default function BlogPage() {
   return (
     <>
       <Navbar />
-      <main>
-        {/* Page Hero */}
-        <section className="page-hero">
+      <main style={{ background: 'var(--bg-white)', minHeight: '100vh', paddingTop: '80px' }}>
+        {/* Compact Page Hero */}
+        <section className="blog-hero page-hero">
           <div className="container">
             <div className="page-hero-label label">Our Blog</div>
             <h1 className="page-hero-title">
@@ -95,32 +103,19 @@ export default function BlogPage() {
               <em>from our studio</em>
             </h1>
             <p className="page-hero-desc">
-              Explore ideas at the intersection of design, branding, and business. From trends to founder tips — our team shares insights to help you grow smarter.
+              Explore ideas at the intersection of design, branding, and business.
             </p>
           </div>
         </section>
 
-        {/* Categories Filter */}
-        <div style={{ borderBottom: '1px solid var(--border-light)', background: 'var(--bg-white)' }}>
+        {/* Categories Filter Pills */}
+        <div className="blog-category-bar">
           <div className="container">
-            <div style={{ display: 'flex', gap: '4px', padding: '16px 0', overflowX: 'auto' }}>
+            <div className="blog-category-list">
               {categories.map((cat, i) => (
                 <button
                   key={cat}
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '11px',
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    padding: '8px 16px',
-                    borderRadius: '100px',
-                    border: '1px solid var(--border-light)',
-                    background: i === 0 ? 'var(--text-black)' : 'transparent',
-                    color: i === 0 ? 'white' : 'var(--text-muted)',
-                    cursor: 'pointer',
-                    whiteSpace: 'nowrap',
-                    transition: 'all 0.2s ease',
-                  }}
+                  className={`blog-category-btn ${i === 0 ? 'is-active' : ''}`}
                 >
                   {cat}
                 </button>
@@ -130,214 +125,104 @@ export default function BlogPage() {
         </div>
 
         {/* Featured Post */}
-        <section style={{ padding: '80px 0', background: 'var(--bg-white)' }}>
+        <section className="blog-featured-section">
           <div className="container">
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '60px',
-              alignItems: 'center',
-              background: 'var(--bg-primary)',
-              borderRadius: '24px',
-              overflow: 'hidden',
-            }}>
-              {/* Image */}
-              <div style={{
-                background: featured.color,
-                aspectRatio: '4/3',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                position: 'relative',
-              }}>
-                <span style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(36px, 5vw, 64px)',
-                  fontStyle: 'italic',
-                  color: 'rgba(0,0,0,0.15)',
-                  padding: '24px',
-                  textAlign: 'center',
-                  lineHeight: '1.2',
-                }}>
-                  {featured.title.split(':')[0]}
-                </span>
-                <div style={{
-                  position: 'absolute',
-                  top: '20px',
-                  left: '20px',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  background: 'rgba(255,255,255,0.7)',
-                  backdropFilter: 'blur(8px)',
-                  padding: '6px 12px',
-                  borderRadius: '100px',
-                  color: 'var(--text-black)',
-                }}>
-                  ★ Featured
-                </div>
-              </div>
-
-              {/* Content */}
-              <div style={{ padding: '48px 48px 48px 0' }}>
-                <div style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                  marginBottom: '16px',
-                }}>
-                  {featured.category} · {featured.date} · {featured.readTime}
+            <Link href="/blog/post" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div className="blog-featured-card">
+                {/* Visual Thumbnail */}
+                <div className="blog-featured-media">
+                  <Image
+                    src={featured.image}
+                    alt={featured.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    style={{ objectFit: 'cover' }}
+                    priority
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 60%)', zIndex: 1 }} />
+                  <span className="blog-featured-badge" style={{ zIndex: 2 }}>★ Featured</span>
                 </div>
 
-                <h2 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(24px, 3vw, 36px)',
-                  fontStyle: 'italic',
-                  color: 'var(--text-black)',
-                  lineHeight: '1.2',
-                  letterSpacing: '-0.01em',
-                  marginBottom: '16px',
-                }}>
-                  {featured.title}
-                </h2>
-
-                <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--text-muted)', marginBottom: '28px' }}>
-                  {featured.excerpt}
-                </p>
-
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{
-                      width: '36px', height: '36px', borderRadius: '50%',
-                      background: featured.color, display: 'flex',
-                      alignItems: 'center', justifyContent: 'center', fontSize: '16px',
-                    }}>👤</div>
-                    <div>
-                      <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-black)' }}>{featured.author}</div>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.06em', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{featured.role}</div>
-                    </div>
+                {/* Content */}
+                <div className="blog-featured-content">
+                  <div className="blog-featured-meta">
+                    {featured.category} · {featured.date} · {featured.readTime}
                   </div>
 
-                  <Link href="/blog/post" className="btn btn-dark" style={{ fontSize: '13px', padding: '10px 20px' }}>
-                    Read Article →
-                  </Link>
+                  <h2 className="blog-featured-title">
+                    {featured.title}
+                  </h2>
+
+                  <p className="blog-featured-excerpt">
+                    {featured.excerpt}
+                  </p>
+
+                  <div className="blog-featured-footer">
+                    <div className="blog-featured-author">
+                      <div className="blog-author-avatar" style={{ background: featured.color }}>
+                        PP
+                      </div>
+                      <div>
+                        <div className="blog-author-name">{featured.author}</div>
+                        <div className="blog-author-role">{featured.role}</div>
+                      </div>
+                    </div>
+
+                    <span className="btn btn-dark blog-featured-btn">
+                      Read Article →
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
         </section>
 
         {/* All Posts Grid */}
-        <section style={{ padding: '0 0 100px', background: 'var(--bg-white)' }}>
+        <section className="blog-posts-section">
           <div className="container">
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginBottom: '40px',
-            }}>
-              <h2 style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: '28px',
-                fontStyle: 'italic',
-                color: 'var(--text-black)',
-              }}>Latest Articles</h2>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '0.06em' }}>
+            <div className="blog-section-header">
+              <h2 className="blog-section-title">Latest Articles</h2>
+              <span className="blog-articles-count">
                 {posts.length} articles
               </span>
             </div>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: '24px',
-            }}>
+            <div className="blog-posts-grid">
               {posts.map((post) => (
-                <Link key={post.title} href="/blog/post" style={{ textDecoration: 'none' }}>
-                  <article className="blog-card" style={{
-                    borderRadius: '16px',
-                    overflow: 'hidden',
-                    border: '1px solid var(--border-light)',
-                    background: 'var(--bg-primary)',
-                    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                    cursor: 'pointer',
-                  }}>
-                    {/* Card Image */}
-                    <div style={{
-                      background: post.color,
-                      aspectRatio: '16/9',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      overflow: 'hidden',
-                    }}>
-                      <span style={{
-                        fontFamily: 'var(--font-serif)',
-                        fontStyle: 'italic',
-                        fontSize: '22px',
-                        color: 'rgba(0,0,0,0.18)',
-                        padding: '16px',
-                        textAlign: 'center',
-                        lineHeight: '1.3',
-                      }}>
-                        {post.title}
-                      </span>
+                <Link key={post.title} href="/blog/post" className="blog-card-link-wrapper">
+                  <article className="blog-card">
+                    {/* Card Thumbnail */}
+                    <div className="blog-card-image">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 68px, 33vw"
+                        style={{ objectFit: 'cover' }}
+                      />
                     </div>
 
                     {/* Card Body */}
-                    <div style={{ padding: '28px' }}>
-                      <div style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '10px',
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
-                        color: 'var(--text-muted)',
-                        marginBottom: '12px',
-                      }}>
-                        {post.category}
+                    <div className="blog-card-body">
+                      <div className="blog-card-category">
+                        {post.category} · {post.readTime}
                       </div>
 
-                      <h3 style={{
-                        fontFamily: 'var(--font-serif)',
-                        fontSize: '20px',
-                        fontStyle: 'italic',
-                        color: 'var(--text-black)',
-                        lineHeight: '1.3',
-                        marginBottom: '10px',
-                        letterSpacing: '-0.01em',
-                      }}>
+                      <h3 className="blog-card-title">
                         {post.title}
                       </h3>
 
-                      <p style={{ fontSize: '13px', lineHeight: '1.65', color: 'var(--text-muted)', marginBottom: '20px' }}>
+                      <p className="blog-card-excerpt">
                         {post.excerpt}
                       </p>
 
-                      <div style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        borderTop: '1px solid var(--border-light)',
-                        paddingTop: '16px',
-                      }}>
-                        <div>
-                          <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-black)' }}>{post.author}</div>
-                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
-                            {post.date} · {post.readTime}
-                          </div>
+                      <div className="blog-card-footer">
+                        <div className="blog-card-author-info">
+                          <span className="blog-card-author-name">{post.author}</span>
+                          <span className="blog-card-date">{post.date}</span>
                         </div>
-                        <span style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '11px',
-                          letterSpacing: '0.06em',
-                          textTransform: 'uppercase',
-                          color: 'var(--text-black)',
-                        }}>
-                          Read →
-                        </span>
+                        <span className="blog-card-arrow">Read →</span>
                       </div>
                     </div>
                   </article>
@@ -348,49 +233,22 @@ export default function BlogPage() {
         </section>
 
         {/* Newsletter CTA */}
-        <section style={{ padding: '80px 0', background: 'var(--bg-primary)', borderTop: '1px solid var(--border-light)' }}>
+        <section className="blog-newsletter-section">
           <div className="container">
-            <div style={{
-              background: 'var(--bg-dark)',
-              borderRadius: '24px',
-              padding: '60px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '40px',
-              flexWrap: 'wrap',
-            }}>
+            <div className="blog-newsletter-box">
               <div>
-                <div className="label-dark" style={{ marginBottom: '12px' }}>Newsletter</div>
-                <h2 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(28px, 4vw, 44px)',
-                  fontStyle: 'italic',
-                  color: 'white',
-                  letterSpacing: '-0.02em',
-                  lineHeight: '1.1',
-                }}>
-                  Get insights delivered<br />
-                  <em style={{ color: 'rgba(255,255,255,0.45)' }}>to your inbox</em>
+                <div className="label-dark" style={{ marginBottom: '8px' }}>Newsletter</div>
+                <h2 className="blog-newsletter-title">
+                  Get insights delivered <em style={{ color: 'rgba(255,255,255,0.45)' }}>to your inbox</em>
                 </h2>
               </div>
-              <div style={{ display: 'flex', gap: '12px', flexShrink: 0, flexWrap: 'wrap' }}>
+              <div className="blog-newsletter-form">
                 <input
                   type="email"
                   placeholder="your@email.com"
-                  style={{
-                    padding: '14px 20px',
-                    borderRadius: '100px',
-                    border: '1px solid rgba(255,255,255,0.15)',
-                    background: 'rgba(255,255,255,0.08)',
-                    color: 'white',
-                    fontSize: '14px',
-                    fontFamily: 'var(--font-sans)',
-                    outline: 'none',
-                    minWidth: '240px',
-                  }}
+                  className="blog-newsletter-input"
                 />
-                <button className="btn btn-white">
+                <button className="btn btn-white blog-newsletter-btn">
                   Subscribe →
                 </button>
               </div>

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import ThemeToggle from './ThemeToggle';
+import { motion, AnimatePresence } from 'framer-motion';
 
 function getCountryFromTimezone(tz: string): string {
   if (!tz) return 'India';
@@ -103,8 +103,20 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [country, setCountry] = useState('India');
   const [time, setTime] = useState('');
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === '/';
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const isSolidNav = !isHome || scrolled;
 
   useEffect(() => {
     setMounted(true);
@@ -276,6 +288,31 @@ export default function Navbar() {
     };
   }, []);
 
+  // Lock body scroll and handle Escape key when menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+
+    if (menuOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
+
+  const showBrand = isSolidNav || !brandHidden;
+  const showTime = isSolidNav || !timeHidden;
+
   return (
     <>
       <nav 
@@ -283,14 +320,18 @@ export default function Navbar() {
         style={{ 
           position: 'fixed',
           top: 0,
+          left: 0,
+          right: 0,
           zIndex: 9999,
-          background: 'transparent', 
-          border: 'none',
-          mixBlendMode: 'difference',
-          color: '#ffffff',
-          transition: 'opacity 0.5s ease', 
+          background: isSolidNav ? 'var(--bg-primary, #f2f2f0)' : 'transparent', 
+          backdropFilter: isSolidNav ? 'blur(16px)' : 'none',
+          WebkitBackdropFilter: isSolidNav ? 'blur(16px)' : 'none',
+          borderBottom: isSolidNav ? '1px solid var(--border-light, rgba(0, 0, 0, 0.08))' : '1px solid transparent',
+          mixBlendMode: isSolidNav ? 'normal' : 'difference',
+          color: isSolidNav ? 'var(--text-black, #0a0a0a)' : '#ffffff',
+          transition: 'background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease', 
           width: '100%',
-          pointerEvents: 'none' /* allows clicking through the empty space */
+          pointerEvents: 'auto',
         }}
       >
         <div className="navbar-inner">
@@ -301,9 +342,9 @@ export default function Navbar() {
               flex: 1, 
               display: 'flex', 
               justifyContent: 'flex-start',
-              opacity: brandHidden ? 0 : 1,
-              visibility: brandHidden ? 'hidden' : 'visible',
-              pointerEvents: brandHidden ? 'none' : 'auto',
+              opacity: showBrand ? 1 : 0,
+              visibility: showBrand ? 'visible' : 'hidden',
+              pointerEvents: showBrand ? 'auto' : 'none',
               transition: 'opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s'
             }}
           >
@@ -322,9 +363,9 @@ export default function Navbar() {
               fontSize: '0.875rem', 
               fontWeight: 500, 
               letterSpacing: '0.025em',
-              opacity: timeHidden ? 0 : 1,
-              visibility: timeHidden ? 'hidden' : 'visible',
-              pointerEvents: timeHidden ? 'none' : 'auto',
+              opacity: showTime ? 1 : 0,
+              visibility: showTime ? 'visible' : 'hidden',
+              pointerEvents: showTime ? 'auto' : 'none',
               transition: 'opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s'
             }}
           >
@@ -337,9 +378,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Right: Menu + Theme */}
-          <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem' }}>
-            <ThemeToggle />
+          {/* Right: Menu */}
+          <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
@@ -361,37 +401,124 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="mobile-menu-overlay">
-          {['/', '/about', '/services', '/works', '/blog', '/pricing', '/contact'].map((href, i) => {
-            const labels = ['Home', 'About', 'Services', 'Works', 'Blog', 'Pricing', 'Contact'];
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                className="mobile-menu-link"
-              >
-                {labels[i]}
+      {/* Premium Fullscreen Agency Menu with Smooth Animation */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="agency-menu"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="agency-menu-overlay"
+            role="dialog"
+            aria-modal="true"
+          >
+            {/* Menu Top Bar */}
+            <div className="agency-menu-header">
+              <Link href="/" onClick={() => setMenuOpen(false)} className="agency-menu-brand">
+                Promo Partners <sup>®</sup>
               </Link>
-            );
-          })}
-          
-          <div style={{
-            position: 'absolute',
-            bottom: '0',
-            left: '0',
-            right: '0',
-            pointerEvents: 'none',
-            overflow: 'hidden',
-          }}>
-            <div className="footer-brand-giant">
-              PromoPartners
+
+              <div className="agency-menu-meta">
+                <span className="agency-meta-loc">{country}</span>
+                <span className="agency-meta-dot">·</span>
+                <span className="agency-meta-time">{time}</span>
+              </div>
+
+              <button
+                onClick={() => setMenuOpen(false)}
+                className="agency-menu-close-btn"
+                aria-label="Close menu"
+              >
+                <span>Close</span>
+                <span className="agency-close-cross">✕</span>
+              </button>
             </div>
-          </div>
-        </div>
-      )}
+
+            {/* Menu Inner Body */}
+            <div className="agency-menu-body">
+              <div className="agency-menu-grid">
+                {/* Left Column: Big Navigation Links */}
+                <nav className="agency-nav-list" aria-label="Main Navigation">
+                  {[
+                    { href: '/', label: 'Home', num: '01' },
+                    { href: '/about', label: 'About', num: '02' },
+                    { href: '/services', label: 'Services', num: '03' },
+                    { href: '/pricing', label: 'Pricing', num: '04' },
+                    { href: '/blog', label: 'Blog', num: '05' },
+                    { href: '/contact', label: 'Contact', num: '06' },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.href}
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.06 + i * 0.035, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="agency-nav-link-row"
+                      >
+                        <span className="agency-nav-index">{item.num}</span>
+                        <span className="agency-nav-title">{item.label}</span>
+                        <span className="agency-nav-arrow">↗</span>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </nav>
+
+                {/* Right Column: Studio Info, Contact & CTA */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.18, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="agency-menu-sidebar"
+                >
+                  <div className="agency-side-card">
+                    <div className="agency-side-tag">Studio & Headquarters</div>
+                    <div className="agency-side-value">Haridwar, Uttarakhand, India</div>
+                    <div className="agency-side-time">Mon – Sat: 9:00 AM – 7:00 PM IST</div>
+                  </div>
+
+                  <div className="agency-side-card">
+                    <div className="agency-side-tag">Direct Lines</div>
+                    <a href="mailto:hello@promopartners.com" className="agency-side-contact-link">
+                      hello@promopartners.com
+                    </a>
+                    <a href="tel:+917668191106" className="agency-side-contact-link">
+                      +91 7668191106
+                    </a>
+                  </div>
+
+                  <div className="agency-side-card">
+                    <div className="agency-side-tag">Follow Our Journey</div>
+                    <div className="agency-side-social-links">
+                      <a
+                        href="https://www.instagram.com/promopartnersindia/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Instagram ↗
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="agency-side-action">
+                    <Link
+                      href="/contact"
+                      onClick={() => setMenuOpen(false)}
+                      className="btn btn-dark agency-cta-btn"
+                    >
+                      Start a Project →
+                    </Link>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

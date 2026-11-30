@@ -80,13 +80,14 @@ const organizationSchema = {
     "High-impact creative digital marketing, brand identity, and web design agency.",
   address: {
     "@type": "PostalAddress",
+    addressLocality: "Haridwar",
+    addressRegion: "Uttarakhand",
     addressCountry: "IN",
   },
+  telephone: "+91-7668191106",
   priceRange: "$$",
   sameAs: [
-    "https://twitter.com/promopartners",
-    "https://linkedin.com/company/promopartners",
-    "https://instagram.com/promopartners",
+    "https://www.instagram.com/promopartnersindia/",
   ],
 };
 

@@ -40,8 +40,8 @@ export default function HomePage() {
               <Link href="/contact" className="btn btn-white">
                 Start a Project →
               </Link>
-              <Link href="/works" className="btn btn-outline" style={{ color: 'rgba(255,255,255,0.6)', borderColor: 'rgba(255,255,255,0.2)' }}>
-                View Our Work
+              <Link href="/services" className="btn btn-outline" style={{ color: 'rgba(255,255,255,0.6)', borderColor: 'rgba(255,255,255,0.2)' }}>
+                Explore Services
               </Link>
             </div>
           </div>

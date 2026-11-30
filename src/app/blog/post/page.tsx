@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
@@ -100,6 +101,28 @@ export default function BlogPostPage() {
               </div>
             </div>
           </header>
+
+          {/* Article Hero Image */}
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              aspectRatio: '16/9',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              marginBottom: '48px',
+              boxShadow: '0 12px 36px rgba(0,0,0,0.06)',
+            }}
+          >
+            <Image
+              src="/images/promo-agency-showcase.jpg"
+              alt="Building a Strong Brand Online"
+              fill
+              sizes="(max-width: 820px) 100vw, 820px"
+              style={{ objectFit: 'cover' }}
+              priority
+            />
+          </div>
 
           {/* Article Content */}
           <div
