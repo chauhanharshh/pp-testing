@@ -14,6 +14,22 @@ const nextConfig = {
             },
         ],
     },
+    async headers() {
+        return [
+            {
+                source: '/works',
+                headers: [
+                    { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+                ],
+            },
+            {
+                source: '/framer/:path*.html',
+                headers: [
+                    { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+                ],
+            },
+        ];
+    },
 };
 
 export default nextConfig;

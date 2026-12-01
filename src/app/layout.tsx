@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://promopartners.in";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.promopartnersmarketing.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | PromoPartners",
   },
   description:
-    "PromoPartners is a premier creative digital agency delivering bespoke web design, brand identity systems, high-performance development, and data-driven marketing.",
+    "PromoPartners is a creative digital agency delivering bespoke web design, brand identity systems, high-performance development, and growth marketing.",
   keywords: [
     "creative agency",
     "branding agency",

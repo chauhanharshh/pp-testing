@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://promopartners.in';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.promopartnersmarketing.com';
   const currentDate = new Date().toISOString();
 
   return [
@@ -40,12 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/post`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
     },
   ];
 }

@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
@@ -84,10 +83,7 @@ const sanitizeMessage = (str: string): string => {
     .slice(0, 2000);
 };
 
-function ContactFormContent() {
-  const searchParams = useSearchParams();
-  const serviceParam = searchParams.get('service');
-
+export default function ContactPage() {
   const [selectedServices, setSelectedServices] = useState<string[]>(['Branding & Identity']);
   const [selectedBudget, setSelectedBudget] = useState<string>(''); // Unselected by default
   const [submitted, setSubmitted] = useState(false);
@@ -95,11 +91,13 @@ function ContactFormContent() {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get('service');
     if (serviceParam) {
       const matched = matchService(serviceParam);
       setSelectedServices([matched]);
     }
-  }, [serviceParam]);
+  }, []);
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -229,7 +227,9 @@ function ContactFormContent() {
   };
 
   return (
-    <main style={{ background: 'var(--bg-primary, #f2f2f0)', minHeight: '100vh', paddingTop: '110px' }}>
+    <>
+      <Navbar />
+      <main style={{ background: 'var(--bg-primary, #f2f2f0)', minHeight: '100vh', paddingTop: '110px' }}>
         {/* Page Hero Header */}
         <section style={{ padding: '40px 0 50px' }}>
           <div className="container" style={{ maxWidth: '1240px' }}>
@@ -802,16 +802,6 @@ function ContactFormContent() {
           </div>
         </section>
       </main>
-  );
-}
-
-export default function ContactPage() {
-  return (
-    <>
-      <Navbar />
-      <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--bg-primary, #f2f2f0)', paddingTop: '110px' }} />}>
-        <ContactFormContent />
-      </Suspense>
       <Footer />
     </>
   );

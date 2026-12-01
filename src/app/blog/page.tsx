@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Explore insights on branding, UI/UX design, digital marketing, and creative strategy from the PromoPartners team.',
+  description: 'Explore actionable insights on branding, UI/UX design, web development, digital marketing, and creative strategy from the PromoPartners team.',
   alternates: {
     canonical: '/blog',
   },

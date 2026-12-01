@@ -7,6 +7,10 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Building a Strong Brand Online: The Complete 2025 Guide',
   description: 'Learn how to craft a compelling digital presence that resonates with your audience and drives lasting brand loyalty. From visual identity to tone of voice.',
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: '/blog/post',
   },
