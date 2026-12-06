@@ -49,7 +49,7 @@ export default function AboutSection() {
               About
             </h3>
             <p className="about-bio-text">
-              Promo Partners is a full-service marketing and design agency building standout brands and high-converting digital experiences. We partner with startups and established teams across strategy, brand identity, web design, and motion. From positioning and art direction through design, build, and launch, we turn ambitious ideas into results-driven work that moves the needle.
+              Promo Partners is a full-service marketing and design agency based in Haridwar, Uttarakhand, building standout brands and high-converting digital experiences across India. We partner with startups and established businesses across strategy, brand identity, web design, and performance marketing to turn ambitious ideas into measurable growth.
             </p>
             <div style={{ marginTop: '20px' }}>
               <Link href="/about" className="btn btn-outline">

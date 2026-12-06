@@ -8,13 +8,13 @@ import WhyChooseUsSection from '@/components/WhyChooseUsSection';
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'PromoPartners Marketing offers branding, UI/UX design, web development, growth marketing, and ongoing design support services.',
+  description: 'PromoPartners Marketing in Haridwar offers branding, UI/UX design, Next.js web development, and performance marketing services across India.',
   alternates: {
     canonical: '/services',
   },
   openGraph: {
-    title: 'Services | PromoPartners',
-    description: 'PromoPartners Marketing offers branding, UI/UX design, web development, growth marketing, and ongoing design support services.',
+    title: 'Services | PromoPartners Haridwar',
+    description: 'PromoPartners Marketing in Haridwar offers branding, UI/UX design, Next.js web development, and performance marketing services across India.',
     url: '/services',
     images: ['/images/promo-agency-showcase.jpg'],
   },

@@ -75,7 +75,7 @@ export default function HeroSection() {
         <div className="hero-title-wrap">
           <h1 className="hero-title-text">
             PROMO
-            <span className="sr-only">Partners — Digital Design & Creative Growth Agency</span>
+            <span className="sr-only">Partners — Best Digital Marketing &amp; Creative Growth Agency in Haridwar</span>
           </h1>
         </div>
 

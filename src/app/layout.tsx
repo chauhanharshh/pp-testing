@@ -9,17 +9,19 @@ const baseUrl = rawUrl.startsWith("http://") || rawUrl.startsWith("https://") ? 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "PromoPartners — Creative Branding, Web Design & Digital Growth Agency",
+    default: "PromoPartners — Best Digital Marketing & Branding Agency in Haridwar",
     template: "%s | PromoPartners",
   },
   description:
-    "PromoPartners is a creative digital agency delivering bespoke web design, brand identity systems, high-performance development, and growth marketing.",
+    "PromoPartners is the best digital marketing agency in Haridwar, delivering ROI-driven Meta ads, branding, web design, and growth strategies across India.",
   keywords: [
+    "best marketing agency in Haridwar",
+    "digital marketing agency in Haridwar",
+    "social media marketing Haridwar",
+    "web design agency Haridwar",
+    "branding agency Uttarakhand",
     "creative agency",
-    "branding agency",
-    "web design",
     "UI UX design",
-    "digital marketing",
     "web development",
     "growth marketing",
     "PromoPartners",
@@ -34,26 +36,26 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: baseUrl,
     siteName: "PromoPartners",
-    title: "PromoPartners — Creative Branding, Web Design & Digital Growth Agency",
+    title: "PromoPartners — Best Digital Marketing & Branding Agency in Haridwar",
     description:
-      "We craft high-impact brands, bespoke websites, and growth-driven digital marketing campaigns for forward-thinking businesses.",
+      "Full-service digital marketing, creative branding, and web design agency in Haridwar helping businesses scale across India.",
     images: [
       {
         url: "/images/promo-agency-showcase.jpg",
         width: 1200,
         height: 900,
-        alt: "PromoPartners Creative Agency Showcase",
+        alt: "PromoPartners — Best Digital Marketing Agency in Haridwar",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PromoPartners — Creative Branding & Web Design Agency",
+    title: "PromoPartners — Best Digital Marketing Agency in Haridwar",
     description:
-      "Bespoke web design, strategic branding, and scalable digital growth campaigns.",
+      "ROI-driven digital marketing, bespoke web design, and strategic branding in Haridwar.",
     images: ["/images/promo-agency-showcase.jpg"],
     creator: "@promopartners",
   },
@@ -78,14 +80,25 @@ const organizationSchema = {
   logo: `${baseUrl}/images/promo-agency-showcase.jpg`,
   image: `${baseUrl}/images/promo-agency-showcase.jpg`,
   description:
-    "High-impact creative digital marketing, brand identity, and web design agency.",
+    "Best digital marketing, creative branding, and web design agency in Haridwar, Uttarakhand.",
+  email: "hello@promopartnersmarketing.com",
+  telephone: "+91-7668191106",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Haridwar",
     addressRegion: "Uttarakhand",
     addressCountry: "IN",
   },
-  telephone: "+91-7668191106",
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 29.9457,
+    longitude: 78.1642,
+  },
+  areaServed: [
+    { "@type": "City", name: "Haridwar" },
+    { "@type": "State", name: "Uttarakhand" },
+    { "@type": "Country", name: "India" },
+  ],
   priceRange: "$$",
   sameAs: [
     "https://www.instagram.com/promopartnersindia/",
