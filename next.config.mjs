@@ -43,6 +43,16 @@ const nextConfig = {
     async headers() {
         return [
             {
+                source: '/',
+                headers: [
+                    {
+                        key: 'Link',
+                        value: '</llms.txt>; rel="alternate"; type="text/plain"; title="LLMs.txt", </>; rel="alternate"; type="text/markdown"; title="Markdown"',
+                    },
+                    { key: 'Vary', value: 'Accept' },
+                ],
+            },
+            {
                 source: '/works',
                 headers: [
                     { key: 'X-Robots-Tag', value: 'noindex, nofollow' },

@@ -67,6 +67,10 @@ export default function Footer() {
           <Link href="/blog" className="footer-inline-link">Blog</Link>
           <span className="footer-inline-dot">/</span>
           <Link href="/contact" className="footer-inline-link">Contact</Link>
+          <span className="footer-inline-dot">/</span>
+          <Link href="/terms" className="footer-inline-link">Terms</Link>
+          <span className="footer-inline-dot">/</span>
+          <Link href="/privacy" className="footer-inline-link">Privacy</Link>
         </nav>
       </div>
 
