@@ -139,6 +139,12 @@ export default function PricingSection() {
             </div>
           ))}
         </div>
+
+        <div style={{ marginTop: '48px', display: 'flex', justifyContent: 'center' }}>
+          <Link href="/pricing" className="btn btn-outline">
+            Compare All Growth Plans →
+          </Link>
+        </div>
       </div>
     </section>
   );

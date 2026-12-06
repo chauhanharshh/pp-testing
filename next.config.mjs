@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    trailingSlash: false,
     typescript: {
         ignoreBuildErrors: true,
     },
@@ -13,6 +14,31 @@ const nextConfig = {
                 hostname: 'images.unsplash.com',
             },
         ],
+    },
+    async redirects() {
+        return [
+            {
+                source: '/:path*',
+                has: [
+                    {
+                        type: 'host',
+                        value: 'promopartnersmarketing.com',
+                    },
+                ],
+                destination: 'https://www.promopartnersmarketing.com/:path*',
+                permanent: true,
+            },
+            {
+                source: '/careers',
+                destination: '/about',
+                permanent: true,
+            },
+            {
+                source: '/work',
+                destination: '/services',
+                permanent: true,
+            },
+        ];
     },
     async headers() {
         return [

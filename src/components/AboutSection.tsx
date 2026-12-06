@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import AsciiArtInteractive from './AsciiArtInteractive';
 
 const clients = [
@@ -50,6 +51,11 @@ export default function AboutSection() {
             <p className="about-bio-text">
               Promo Partners is a full-service marketing and design agency building standout brands and high-converting digital experiences. We partner with startups and established teams across strategy, brand identity, web design, and motion. From positioning and art direction through design, build, and launch, we turn ambitious ideas into results-driven work that moves the needle.
             </p>
+            <div style={{ marginTop: '20px' }}>
+              <Link href="/about" className="btn btn-outline">
+                About PromoPartners Studio →
+              </Link>
+            </div>
           </div>
 
           {/* Our Clients block (Hidden) */}

@@ -10,6 +10,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/blog',
   },
+  openGraph: {
+    title: 'Blog | PromoPartners',
+    description: 'Explore actionable insights on branding, UI/UX design, web development, digital marketing, and creative strategy from the PromoPartners team.',
+    url: '/blog',
+    images: ['/images/promo-agency-showcase.jpg'],
+  },
 };
 
 const featured = {

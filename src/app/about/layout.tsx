@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About Us | PromoPartners',
     description: 'Learn about PromoPartners — our mission, vision, and the team driving digital excellence.',
+    url: '/about',
     images: ['/images/promo-agency-showcase.jpg'],
   },
 };

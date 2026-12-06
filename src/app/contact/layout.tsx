@@ -10,10 +10,39 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Contact Us | PromoPartners',
     description: 'Connect with PromoPartners to schedule a discovery call or discuss your next digital project.',
+    url: '/contact',
     images: ['/images/promo-agency-showcase.jpg'],
   },
 };
 
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact PromoPartners',
+  url: 'https://www.promopartnersmarketing.com/contact',
+  mainEntity: {
+    '@type': 'ProfessionalService',
+    name: 'PromoPartners',
+    url: 'https://www.promopartnersmarketing.com',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+91-7668191106',
+      email: 'hello@promopartnersmarketing.com',
+      contactType: 'customer service',
+      areaServed: ['IN', 'US', 'GB', 'AE'],
+      availableLanguage: ['English', 'Hindi'],
+    },
+  },
+};
+
 export default function ContactLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
+      {children}
+    </>
+  );
 }

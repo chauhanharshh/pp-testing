@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/services',
   },
+  openGraph: {
+    title: 'Services | PromoPartners',
+    description: 'PromoPartners Marketing offers branding, UI/UX design, web development, growth marketing, and ongoing design support services.',
+    url: '/services',
+    images: ['/images/promo-agency-showcase.jpg'],
+  },
 };
 
 const services = [

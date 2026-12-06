@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const services = [
   { 
@@ -151,6 +152,12 @@ export default function ServicesSection() {
               </div>
             );
           })}
+        </div>
+
+        <div style={{ marginTop: '48px', display: 'flex', justifyContent: 'center' }}>
+          <Link href="/services" className="btn btn-outline">
+            Explore All Creative Services →
+          </Link>
         </div>
       </div>
     </section>
