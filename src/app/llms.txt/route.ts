@@ -13,6 +13,7 @@ export async function GET() {
 - [Home](${baseUrl}/): Agency overview, featured creative services, pricing plans, and FAQs.
 - [About Us](${baseUrl}/about): Studio mission, team principles, and agency track record.
 - [Services](${baseUrl}/services): Branding & identity, UI/UX & web design, Next.js web development, growth marketing, and design support retainers.
+- [Digital Marketing Agency in Haridwar](${baseUrl}/digital-marketing-agency-haridwar): Local digital marketing, social media marketing, Meta ads, SEO, and pricing overview for Haridwar businesses.
 - [Pricing](${baseUrl}/pricing): Monthly growth retainers, Meta ads packages, and custom web/branding tiers.
 - [Blog](${baseUrl}/blog): Insights on branding, UI/UX design, web development, and marketing strategy.
 - [Contact](${baseUrl}/contact): Project inquiry form, Haridwar studio address, phone, and email.

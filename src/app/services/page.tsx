@@ -220,6 +220,7 @@ export default function ServicesPage() {
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <Link href="/contact" className="btn btn-dark">Start a Project →</Link>
               <Link href="/pricing" className="btn btn-outline">View Growth Plans</Link>
+              <Link href="/digital-marketing-agency-haridwar" className="btn btn-outline">Digital Marketing Agency in Haridwar →</Link>
             </div>
           </div>
         </section>

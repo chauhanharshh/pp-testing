@@ -4,6 +4,7 @@ const MARKDOWN_PATHS = new Set([
   '/',
   '/about',
   '/services',
+  '/digital-marketing-agency-haridwar',
   '/pricing',
   '/blog',
   '/contact',

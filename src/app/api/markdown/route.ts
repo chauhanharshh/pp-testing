@@ -104,6 +104,25 @@ Terms and conditions governing the use of www.promopartnersmarketing.com and Pro
 
 PromoPartners Marketing collects inquiry data solely to respond to project requests and deliver services. We never sell client data. Contact hello@promopartnersmarketing.com for data requests.
 `,
+
+  '/digital-marketing-agency-haridwar': `# Best Digital Marketing Agency in Haridwar — PromoPartners Marketing
+
+> PromoPartners Marketing is a Haridwar digital marketing agency offering social media marketing, Meta ads, SEO, branding and web design across India.
+
+## Services in Haridwar
+- Social Media Marketing (Instagram & Facebook, Reels)
+- Meta Ads & Lead Generation
+- Local SEO & Google Business Profile Optimization
+- Branding & Custom Next.js Web Design
+
+## Monthly Plans
+- Starter Growth: ₹7,999/mo
+- Growth Plus: ₹17,999/mo
+- Business Growth: ₹29,999/mo
+- Brand Authority: ₹49,999/mo
+
+[Contact Us](${baseUrl}/contact) | [View Pricing](${baseUrl}/pricing) | [All Services](${baseUrl}/services)
+`,
 };
 
 export async function GET(req: NextRequest) {

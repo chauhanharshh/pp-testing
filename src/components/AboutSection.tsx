@@ -51,9 +51,12 @@ export default function AboutSection() {
             <p className="about-bio-text">
               PromoPartners Marketing is a full-service digital marketing and design agency based in Haridwar, Uttarakhand, building standout brands and high-converting digital experiences across India. We partner with startups and established businesses across strategy, social media marketing, Meta ads, brand identity, and web design to turn ambitious ideas into measurable growth.
             </p>
-            <div style={{ marginTop: '20px' }}>
+            <div style={{ marginTop: '20px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <Link href="/about" className="btn btn-outline">
                 About PromoPartners Marketing →
+              </Link>
+              <Link href="/digital-marketing-agency-haridwar" className="btn btn-outline">
+                Digital Marketing Agency in Haridwar →
               </Link>
             </div>
           </div>

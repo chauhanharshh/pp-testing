@@ -62,6 +62,8 @@ export default function Footer() {
           <span className="footer-inline-dot">/</span>
           <Link href="/services" className="footer-inline-link">Services</Link>
           <span className="footer-inline-dot">/</span>
+          <Link href="/digital-marketing-agency-haridwar" className="footer-inline-link">Haridwar Agency</Link>
+          <span className="footer-inline-dot">/</span>
           <Link href="/pricing" className="footer-inline-link">Pricing</Link>
           <span className="footer-inline-dot">/</span>
           <Link href="/blog" className="footer-inline-link">Blog</Link>
