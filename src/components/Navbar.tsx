@@ -378,15 +378,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Right: Desktop Links + Menu */}
-          <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1.75rem' }}>
-            <div className="navbar-desktop-links" aria-label="Primary Navigation">
-              <Link href="/about" className="navbar-desktop-link">About</Link>
-              <Link href="/services" className="navbar-desktop-link">Services</Link>
-              <Link href="/pricing" className="navbar-desktop-link">Pricing</Link>
-              <Link href="/blog" className="navbar-desktop-link">Blog</Link>
-              <Link href="/contact" className="navbar-desktop-link">Contact</Link>
-            </div>
+          {/* Right: Menu */}
+          <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
