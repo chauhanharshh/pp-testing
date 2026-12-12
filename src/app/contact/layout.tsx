@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Contact Us | PromoPartners',
-    description: 'Connect with PromoPartners to schedule a discovery call or discuss your next digital project.',
+    title: 'Contact Us | PromoPartners Marketing',
+    description: 'Connect with PromoPartners Marketing in Haridwar to schedule a discovery call or discuss your next digital project.',
     url: '/contact',
     images: ['/images/promo-agency-showcase.jpg'],
   },
@@ -18,11 +18,11 @@ export const metadata: Metadata = {
 const contactSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'Contact PromoPartners',
+  name: 'Contact PromoPartners Marketing',
   url: 'https://www.promopartnersmarketing.com/contact',
   mainEntity: {
     '@type': 'ProfessionalService',
-    name: 'PromoPartners',
+    name: 'PromoPartners Marketing',
     url: 'https://www.promopartnersmarketing.com',
     contactPoint: {
       '@type': 'ContactPoint',

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     canonical: '/blog',
   },
   openGraph: {
-    title: 'Blog | PromoPartners',
-    description: 'Explore actionable insights on branding, UI/UX design, web development, digital marketing, and creative strategy from the PromoPartners team.',
+    title: 'Blog | PromoPartners Marketing',
+    description: 'Explore actionable insights on branding, UI/UX design, web development, digital marketing, and creative strategy from the PromoPartners Marketing team.',
     url: '/blog',
     images: ['/images/promo-agency-showcase.jpg'],
   },

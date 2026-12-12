@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Us | PromoPartners',
-    description: 'Learn about PromoPartners — our mission, vision, and the team driving digital excellence.',
+    title: 'About Us | PromoPartners Marketing',
+    description: 'Learn about PromoPartners Marketing — our mission, vision, and the Haridwar creative team driving digital excellence.',
     url: '/about',
     images: ['/images/promo-agency-showcase.jpg'],
   },

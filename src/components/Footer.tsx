@@ -6,7 +6,7 @@ export default function Footer() {
       {/* Top Bar */}
       <div className="footer-topbar">
         <div className="footer-topbar-left">
-          <span>© 2025 PromoPartners Marketing, Ltd</span>
+          <span>© {new Date().getFullYear()} PromoPartners Marketing</span>
           <span>All Rights Reserved</span>
         </div>
 
@@ -29,13 +29,13 @@ export default function Footer() {
         <div className="footer-topbar-right">
           <span>
             Developed by{' '}
-            <a href="https://www.avaialable.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.avaialable.com" target="_blank" rel="nofollow noopener noreferrer">
               <strong>avaialable.com</strong>
             </a>
           </span>
           <span>
             Designed by{' '}
-            <a href="https://www.avaialable.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.avaialable.com" target="_blank" rel="nofollow noopener noreferrer">
               <strong>avaialable.com</strong>
             </a>
           </span>
@@ -45,8 +45,8 @@ export default function Footer() {
       {/* Main Contact Info */}
       <div className="footer-main">
         <div className="footer-studio-label">Studio Info</div>
-        <a href="mailto:hello@promopartners.com" className="footer-email">
-          hello@promopartners.com
+        <a href="mailto:hello@promopartnersmarketing.com" className="footer-email">
+          hello@promopartnersmarketing.com
         </a>
         <div className="footer-contact-row">
           <a href="tel:+917668191106" className="footer-phone">+91 7668191106</a>

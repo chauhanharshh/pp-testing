@@ -32,7 +32,7 @@ Promo Partners is a full-service marketing and design agency based in Haridwar, 
 
 - Email: hello@promopartnersmarketing.com
 - Phone: +91 7668191106
-- Location: Haridwar, Uttarakhand, India
+- Location: House.No- 189 Street, Himgiri Colony, 162, Gyan Lok Colony, Kankhal, Haridwar, Uttarakhand 249408, India
 - Instagram: https://www.instagram.com/promopartnersindia/
 `,
 
@@ -91,7 +91,7 @@ Promo Partners is a full-service marketing and design agency based in Haridwar, 
 
 - **Email:** hello@promopartnersmarketing.com
 - **Phone:** +91 7668191106
-- **Studio:** Haridwar, Uttarakhand, India (Serving India, USA, UK, UAE)
+- **Studio:** House.No- 189 Street, Himgiri Colony, 162, Gyan Lok Colony, Kankhal, Haridwar, Uttarakhand 249408, India (Serving India, USA, UK, UAE)
 - **Hours:** Mon – Sat, 9:00 AM – 7:00 PM IST
 `,
 

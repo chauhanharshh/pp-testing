@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     canonical: '/pricing',
   },
   openGraph: {
-    title: 'Pricing & Growth Plans | PromoPartners',
-    description: 'Explore tailored digital marketing and branding packages designed to scale your business.',
+    title: 'Pricing & Growth Plans | PromoPartners Marketing',
+    description: 'Explore tailored digital marketing, Meta ads, and branding packages designed to scale your business.',
     url: '/pricing',
     images: ['/images/promo-agency-showcase.jpg'],
   },

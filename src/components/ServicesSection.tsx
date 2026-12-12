@@ -40,6 +40,27 @@ const services = [
     desc: 'OUR E-COMMERCE SOLUTIONS ARE BUILT TO HELP YOUR BUSINESS GROW ONLINE. WE DESIGN AND OPTIMIZE STORES, PRODUCT PAGES, AND CHECKOUT FLOWS FOR SEAMLESS SHOPPING EXPERIENCES.',
     image: '/framer/images/4i660nh96acd8cfUWnq8leCV0Y7657.png'
   },
+  { 
+    number: '06', 
+    title: 'Social Media Marketing',
+    subTags: ['INSTAGRAM & FACEBOOK', 'REELS & CONTENT'],
+    desc: 'RESULT-FOCUSED SOCIAL MEDIA MARKETING IN HARIDWAR AND ACROSS INDIA. WE MANAGE YOUR INSTAGRAM AND FACEBOOK PRESENCE WITH CONSISTENT REELS, STORIES, AND ENGAGING CAMPAIGNS.',
+    image: '/images/promo-marketing.jpg'
+  },
+  { 
+    number: '07', 
+    title: 'Meta Ads & Performance Marketing',
+    subTags: ['PAID SOCIAL', 'LEAD GENERATION'],
+    desc: 'DATA-DRIVEN META ADS AND PERFORMANCE MARKETING CAMPAIGNS ENGINEERED TO LOWER COST PER LEAD, INCREASE CONVERSIONS, AND SCALE YOUR REVENUE PREDICTABLY.',
+    image: '/images/promo-agency-showcase.jpg'
+  },
+  { 
+    number: '08', 
+    title: 'SEO',
+    subTags: ['LOCAL SEO HARIDWAR', 'TECHNICAL SEO'],
+    desc: 'STRATEGIC SEARCH ENGINE OPTIMIZATION TO RANK YOUR BUSINESS HIGHER ON GOOGLE. FROM LOCAL SEO IN HARIDWAR TO TECHNICAL ON-PAGE ARCHITECTURE, WE DRIVE ORGANIC TRAFFIC THAT CONVERTS.',
+    image: '/images/promo-development.jpg'
+  },
 ];
 
 export default function ServicesSection() {
@@ -134,7 +155,7 @@ export default function ServicesSection() {
                   <div className="service-image-inner">
                     <Image 
                       src={service.image} 
-                      alt={`Promo Partners ${service.title} - ${service.desc}`}
+                      alt={`PromoPartners Marketing ${service.title} - ${service.desc}`}
                       width={300}
                       height={300}
                       sizes="300px"

@@ -26,7 +26,7 @@ export async function GET() {
 
 - Email: hello@promopartnersmarketing.com
 - Phone: +91 7668191106
-- Location: Haridwar, Uttarakhand, India
+- Location: House.No- 189 Street, Himgiri Colony, 162, Gyan Lok Colony, Kankhal, Haridwar, Uttarakhand 249408, India
 - Instagram: https://www.instagram.com/promopartnersindia/
 `;
 

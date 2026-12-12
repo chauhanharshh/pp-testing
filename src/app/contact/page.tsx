@@ -679,7 +679,7 @@ export default function ContactPage() {
                     Haridwar, India
                   </h3>
                   <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6, marginBottom: '20px' }}>
-                    Haridwar, Uttarakhand, India <br />
+                    House.No- 189 Street, Himgiri Colony, 162, Gyan Lok Colony, Kankhal, Haridwar, Uttarakhand 249408 <br />
                     Serving clients worldwide across India, USA, UK, and UAE.
                   </p>
                   <div
@@ -736,7 +736,7 @@ export default function ContactPage() {
                       <span>↗</span>
                     </a>
                     <a
-                      href="mailto:hello@promopartners.com"
+                      href="mailto:hello@promopartnersmarketing.com"
                       style={{
                         fontFamily: 'var(--font-mono)',
                         fontSize: '16px',
@@ -747,7 +747,7 @@ export default function ContactPage() {
                         justifyContent: 'space-between',
                       }}
                     >
-                      <span>hello@promopartners.com</span>
+                      <span>hello@promopartnersmarketing.com</span>
                       <span>↗</span>
                     </a>
                   </div>

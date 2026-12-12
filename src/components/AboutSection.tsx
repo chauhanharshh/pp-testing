@@ -49,11 +49,11 @@ export default function AboutSection() {
               About
             </h3>
             <p className="about-bio-text">
-              Promo Partners is a full-service marketing and design agency based in Haridwar, Uttarakhand, building standout brands and high-converting digital experiences across India. We partner with startups and established businesses across strategy, brand identity, web design, and performance marketing to turn ambitious ideas into measurable growth.
+              PromoPartners Marketing is a full-service digital marketing and design agency based in Haridwar, Uttarakhand, building standout brands and high-converting digital experiences across India. We partner with startups and established businesses across strategy, social media marketing, Meta ads, brand identity, and web design to turn ambitious ideas into measurable growth.
             </p>
             <div style={{ marginTop: '20px' }}>
               <Link href="/about" className="btn btn-outline">
-                About PromoPartners Studio →
+                About PromoPartners Marketing →
               </Link>
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function AboutSection() {
           <div className="about-img-box">
             <Image 
               src="/images/promo-branding.jpg" 
-              alt="Promo Partners Portfolio - Brand Design Showcase"
+              alt="PromoPartners Marketing Portfolio - Brand Design Showcase"
               fill
               sizes="280px"
               style={{ objectFit: 'cover' }}
@@ -108,7 +108,7 @@ export default function AboutSection() {
           <div className="about-img-box about-img-box-secondary">
             <Image 
               src="/framer/images/e851XiBgqX0v5iMKSUeNun5rkE8817.png" 
-              alt="Promo Partners Studio Editorial Identity & Visual System"
+              alt="PromoPartners Marketing Studio Editorial Identity & Visual System"
               fill
               sizes="220px"
               style={{ objectFit: 'cover' }}

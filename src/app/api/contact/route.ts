@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: process.env.RESEND_FROM || 'inquiries@promopartners.com',
+          from: process.env.RESEND_FROM || 'inquiries@promopartnersmarketing.com',
           to: [RECIPIENT_EMAIL],
           reply_to: email,
           subject: `New Project Inquiry from ${fullName} (${servicesText})`,

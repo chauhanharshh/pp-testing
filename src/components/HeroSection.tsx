@@ -75,7 +75,7 @@ export default function HeroSection() {
         <div className="hero-title-wrap">
           <h1 className="hero-title-text">
             PROMO
-            <span className="sr-only">Partners — Best Digital Marketing &amp; Creative Growth Agency in Haridwar</span>
+            <span className="sr-only">PromoPartners Marketing — Digital Marketing Agency in Haridwar</span>
           </h1>
         </div>
 
@@ -83,7 +83,7 @@ export default function HeroSection() {
         <div className="hero-bg-image">
            <Image 
               src="/images/hero-3d.jpg" 
-              alt="Promo Partners 3D Metallic Architectural Hero Sculpture" 
+              alt="PromoPartners Marketing 3D Metallic Architectural Hero Sculpture" 
               fill
               style={{ objectFit: "cover", mixBlendMode: "lighten" }}
               priority
@@ -220,9 +220,9 @@ export default function HeroSection() {
           <div className="hero-col-right">
             <div>
               <div style={{ color: 'white', fontWeight: 600, fontSize: '0.875rem', letterSpacing: '-0.025em' }}>
-                Promo Partners <sup style={{ fontSize: '9px' }}>®</sup>
+                PromoPartners Marketing
               </div>
-              <div style={{ color: '#9ca3af', fontSize: '0.75rem', marginTop: '0.125rem' }}>Full-Service Creative Agency</div>
+              <div style={{ color: '#9ca3af', fontSize: '0.75rem', marginTop: '0.125rem' }}>Digital Marketing &amp; Creative Agency</div>
               <div style={{ width: '100%', height: '1px', backgroundColor: '#1f2937', marginTop: '0.75rem' }}></div>
             </div>
             
@@ -242,7 +242,7 @@ export default function HeroSection() {
             }}>
               <Image 
                 src="/images/promo-agency-showcase.jpg" 
-                alt="Promo Partners Creative Design Studio Showcase Plaque"
+                alt="PromoPartners Marketing Creative Design Studio Showcase Plaque"
                 fill
                 style={{ objectFit: 'cover' }}
                 sizes="(max-width: 768px) 100vw, 320px"

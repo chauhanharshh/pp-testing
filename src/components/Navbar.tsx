@@ -349,7 +349,7 @@ export default function Navbar() {
             }}
           >
             <Link href="/" style={{ fontWeight: 'bold', fontSize: '1.125rem', letterSpacing: '-0.025em', textDecoration: 'none', color: 'inherit', whiteSpace: 'nowrap' }}>
-              Promo Partners <sup style={{ fontSize: '10px' }}>®</sup>
+              PromoPartners Marketing
             </Link>
           </div>
 
@@ -424,7 +424,7 @@ export default function Navbar() {
             {/* Menu Top Bar */}
             <div className="agency-menu-header">
               <Link href="/" onClick={() => setMenuOpen(false)} className="agency-menu-brand">
-                Promo Partners <sup>®</sup>
+                PromoPartners Marketing
               </Link>
 
               <div className="agency-menu-meta">
@@ -490,8 +490,8 @@ export default function Navbar() {
 
                   <div className="agency-side-card">
                     <div className="agency-side-tag">Direct Lines</div>
-                    <a href="mailto:hello@promopartners.com" className="agency-side-contact-link">
-                      hello@promopartners.com
+                    <a href="mailto:hello@promopartnersmarketing.com" className="agency-side-contact-link">
+                      hello@promopartnersmarketing.com
                     </a>
                     <a href="tel:+917668191106" className="agency-side-contact-link">
                       +91 7668191106
